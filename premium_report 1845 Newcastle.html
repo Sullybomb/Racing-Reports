@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEWCASTLE 18:45 - Professional Analysis</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            
+            --bg-darkest: #0f172a;
+            --bg-dark: #1e293b;
+            --bg-card: #334155;
+            --bg-hover: #475569;
+            
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            --border: #475569;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-darkest);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .race-info {
+            background: var(--bg-card);
+            padding: 20px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            display: block;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            display: block;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .info-value.highlight {
+            color: var(--accent);
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--bg-dark);
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border: none;
+            border-right: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+        
+        .card-header {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .horse-profile {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .horse-profile:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border-left-color: var(--accent);
+        }
+        
+        .horse-profile.top-pick {
+            border-left-color: var(--success);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-dark) 100%);
+        }
+        
+        .horse-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .horse-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .horse-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-top {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-value {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .badge-saver {
+            background: var(--info);
+            color: white;
+        }
+        
+        .horse-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-group {
+            background: var(--bg-darkest);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .horse-detail-text {
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--bg-darkest);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.95em;
+            color: var(--text-secondary);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .data-table thead {
+            background: var(--bg-darkest);
+        }
+        
+        .data-table th {
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .data-table td {
+            padding: 14px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .data-table tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        
+        .data-table tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .pace-map-container {
+            background: var(--bg-darkest);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--border);
+        }
+        
+        .pace-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 15px 0;
+            position: relative;
+            height: 40px;
+        }
+        
+        .pace-scale::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                #ef4444 0%,
+                #f59e0b 25%,
+                #3b82f6 50%,
+                #10b981 75%,
+                #8b5cf6 100%
+            );
+            border-radius: 2px;
+        }
+        
+        .pace-label {
+            position: relative;
+            flex: 1;
+            text-align: center;
+            font-size: 0.75em;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .pace-horses {
+            margin-top: 30px;
+        }
+        
+        .pace-position {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .pace-position:hover {
+            background: var(--bg-hover);
+            transform: translateX(5px);
+        }
+        
+        .pace-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .pace-horse-name {
+            flex: 1;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .pace-value {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .pace-1 { background: #ef4444; }
+        .pace-2 { background: #f59e0b; }
+        .pace-3 { background: #3b82f6; }
+        .pace-4 { background: #10b981; }
+        .pace-5 { background: #8b5cf6; }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            background: var(--bg-card);
+        }
+        
+        .alert-info {
+            border-left-color: var(--info);
+            background: rgba(6, 182, 212, 0.1);
+        }
+        
+        .alert-warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .race-info { grid-template-columns: 1fr; }
+            .tabs { flex-direction: column; }
+            .horse-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏇 RODGE'S RACING EDGE PRO</h1>
+            <div class="subtitle">Professional Racing Analysis System</div>
+        </div>
+        
+        <div class="race-info">
+            <div class="info-item">
+                <span class="info-label">Course</span>
+                <span class="info-value">NEWCASTLE</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Time</span>
+                <span class="info-value highlight">18:45</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Distance</span>
+                <span class="info-value">7f 14y</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Prize</span>
+                <span class="info-value">£5,234</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Surface</span>
+                <span class="info-value">AW</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Runners</span>
+                <span class="info-value">12</span>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">📊 Overview</button>
+            <button class="tab" onclick="showTab(1)">📝 Complete Form</button>
+            <button class="tab" onclick="showTab(2)">⚡ Speed Analysis</button>
+            <button class="tab" onclick="showTab(3)">🎯 Ratings</button>
+            <button class="tab" onclick="showTab(4)">🏁 Pace Map</button>
+        </div>
+        
+        <!-- TAB 1: OVERVIEW -->
+        <div class="tab-content active">
+            <div class="card">
+                <div class="card-header">🎯 Top Selections</div>
+
+                <div class="horse-profile top-pick">
+                    <div class="horse-header">
+                        <span class="horse-name">BLUFFERONTHEBUS (IRE)</span>
+                        <span class="horse-badge badge-top">TOP PICK</span>
+                    </div>
+                    
+                    <div class="horse-stats">
+                        <div class="stat-group">
+                            <div class="stat-label">Rating</div>
+                            <div class="stat-value">103.4</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Draw</div>
+                            <div class="stat-value">11</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Age/Weight</div>
+                            <div class="stat-value">4yo / 9-03</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Speed Figure</div>
+                            <div class="stat-value">82.9</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Finish Speed</div>
+                            <div class="stat-value">104.9%</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Official Rating</div>
+                            <div class="stat-value">63</div>
+                        </div>
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Form:</strong> 21844741 | 
+                        <strong>Trainer:</strong> Craig Lidster | 
+                        <strong>Jockey:</strong> Pierre-Louis Jamin | 
+                        <strong>Days off:</strong> 19
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        High draw advantage (+3.0)
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Speed:</strong> STABLE → | 
+                        <strong>Adjustment:</strong> +5.3 points
+                    </div>
+                </div>
+
+                <div class="horse-profile">
+                    <div class="horse-header">
+                        <span class="horse-name">FINN IRONSIDE</span>
+                        <span class="horse-badge badge-value">VALUE BET</span>
+                    </div>
+                    
+                    <div class="horse-stats">
+                        <div class="stat-group">
+                            <div class="stat-label">Rating</div>
+                            <div class="stat-value">94.2</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Draw</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Age/Weight</div>
+                            <div class="stat-value">4yo / 9-08</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Speed Figure</div>
+                            <div class="stat-value">81.3</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Finish Speed</div>
+                            <div class="stat-value">99.4%</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Official Rating</div>
+                            <div class="stat-value">68</div>
+                        </div>
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Form:</strong> 434-48110 | 
+                        <strong>Trainer:</strong> Ivan Furtado | 
+                        <strong>Jockey:</strong> Elle-May Croot (5) | 
+                        <strong>Days off:</strong> 71
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        Low draw disadvantage (-1.0)
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Speed:</strong> STABLE → | 
+                        <strong>Adjustment:</strong> +2.4 points
+                    </div>
+                </div>
+
+                <div class="horse-profile">
+                    <div class="horse-header">
+                        <span class="horse-name">PATONTHEBACK (IRE)</span>
+                        <span class="horse-badge badge-saver">SAVER</span>
+                    </div>
+                    
+                    <div class="horse-stats">
+                        <div class="stat-group">
+                            <div class="stat-label">Rating</div>
+                            <div class="stat-value">91.6</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Draw</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Age/Weight</div>
+                            <div class="stat-value">7yo / 9-03</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Speed Figure</div>
+                            <div class="stat-value">80.6</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Finish Speed</div>
+                            <div class="stat-value">100.6%</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-label">Official Rating</div>
+                            <div class="stat-value">63</div>
+                        </div>
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Form:</strong> 88819926 | 
+                        <strong>Trainer:</strong> Gemma Tutty | 
+                        <strong>Jockey:</strong> Jake Dickson (7) | 
+                        <strong>Days off:</strong> 16
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        High draw advantage (+3.0)
+                    </div>
+                    
+                    <div class="horse-detail-text">
+                        <strong>Speed:</strong> STABLE → | 
+                        <strong>Adjustment:</strong> +3.0 points
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        
+        <!-- TAB 2: COMPLETE FORM -->
+        <div class="tab-content">
+            <div class="card">
+                <div class="card-header">📝 All Runners - Complete Form Data</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Horse</th>
+                            <th>Draw</th>
+                            <th>Age/Wgt</th>
+                            <th>OR</th>
+                            <th>TFR</th>
+                            <th>Trainer</th>
+                            <th>Jockey</th>
+                            <th>Form</th>
+                            <th>Days</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td><strong>BLUFFERONTHEBUS (IRE)</strong></td>
+                            <td>11</td>
+                            <td>4yo / 9-03</td>
+                            <td>63</td>
+                            <td>85</td>
+                            <td>Craig Lidster</td>
+                            <td>Pierre-Louis Jamin</td>
+                            <td>21844741</td>
+                            <td>19</td>
+                            <td><strong>103.4</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>FINN IRONSIDE</strong></td>
+                            <td>3</td>
+                            <td>4yo / 9-08</td>
+                            <td>68</td>
+                            <td>84</td>
+                            <td>Ivan Furtado</td>
+                            <td>Elle-May Croot (5)</td>
+                            <td>434-48110</td>
+                            <td>71</td>
+                            <td><strong>94.2</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>PATONTHEBACK (IRE)</strong></td>
+                            <td>10</td>
+                            <td>7yo / 9-03</td>
+                            <td>63</td>
+                            <td>83</td>
+                            <td>Gemma Tutty</td>
+                            <td>Jake Dickson (7)</td>
+                            <td>88819926</td>
+                            <td>16</td>
+                            <td><strong>91.6</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JESMOND DAWN (IRE)</strong></td>
+                            <td>1</td>
+                            <td>4yo / 9-07</td>
+                            <td>67</td>
+                            <td>80</td>
+                            <td>Grant Tuer</td>
+                            <td>Oliver Stammers</td>
+                            <td>65573201</td>
+                            <td>2</td>
+                            <td><strong>90.3</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>EVOCATIVE SPARK (IRE)</strong></td>
+                            <td>6</td>
+                            <td>6yo / 9-04</td>
+                            <td>64</td>
+                            <td>80</td>
+                            <td>John David Riches</td>
+                            <td>S. B. Kirrane</td>
+                            <td>77422716</td>
+                            <td>17</td>
+                            <td><strong>89.4</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JKR COBBLER (IRE)</strong></td>
+                            <td>4</td>
+                            <td>6yo / 9-03</td>
+                            <td>63</td>
+                            <td>83</td>
+                            <td>Iain Jardine</td>
+                            <td>Andrew Mullen</td>
+                            <td>53491336</td>
+                            <td>19</td>
+                            <td><strong>87.3</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>TRIGGERMAN (IRE)</strong></td>
+                            <td>2</td>
+                            <td>4yo / 9-09</td>
+                            <td>69</td>
+                            <td>82</td>
+                            <td>Julie Camacho</td>
+                            <td>T. Kiely-Marshall (5</td>
+                            <td>12-853422</td>
+                            <td>103</td>
+                            <td><strong>78.3</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JUDGMENT CALL</strong></td>
+                            <td>9</td>
+                            <td>7yo / 9-09</td>
+                            <td>69</td>
+                            <td>-</td>
+                            <td>Linda Perratt</td>
+                            <td>Jason Hart</td>
+                            <td>09844024</td>
+                            <td>23</td>
+                            <td><strong>72.2</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header">ℹ️ FormMaster Exclusion Rules</div>
+                <div class="alert alert-info">
+                    <strong style="color: var(--warning); font-size: 1.1em;">🔍 FormMaster Horse Exclusion Criteria</strong><br><br>
+                    
+                    <strong>Rule 1: Career Wins Requirement</strong><br>
+                    <span style="color: var(--text-muted);">❌ Horse must have won at least once in its career</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;Exception: Walk-overs don't count as wins</em><br><br>
+                    
+                    <strong>Rule 2: Two/Three Horse Races</strong><br>
+                    <span style="color: var(--text-muted);">❌ If only win was a 2 or 3-horse race → excluded</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;These are considered non-competitive events</em><br><br>
+                    
+                    <strong>Rule 3: Recent Form Requirement</strong><br>
+                    <span style="color: var(--text-muted);">❌ Must have finished 1st-4th in at least one of last 3 races</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;Exception: Leading jockey at course + 21lbs+ weight drop OR 50%+ prize money increase</em><br><br>
+                    
+                    <strong>Rule 4: Two Consecutive Zeros</strong><br>
+                    <span style="color: var(--text-muted);">❌ Form figures "0-0" (two unplaced) → excluded</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;Exception: If previous figure was "1", horse is included</em><br><br>
+                    
+                    <strong>Rule 5: Odds-On Favorites</strong><br>
+                    <span style="color: var(--text-muted);">⚠️ Horses at 11/10 or worse → Use for forecasts only</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;Poor value bets - statistics show they underperform expectations</em><br><br>
+                    
+                    <strong>Rule 6: Seasonal Form</strong><br>
+                    <span style="color: var(--text-muted);">❌ If "/" in form and no 1-4 finish after it → excluded</span><br>
+                    <em style="font-size: 0.9em; color: var(--text-muted);">&nbsp;&nbsp;&nbsp;Must have shown form this season</em><br><br>
+                    
+                    <hr style="border-color: var(--border); margin: 15px 0;">
+                    
+                    <strong style="color: var(--warning);">Horses Excluded From This Race:</strong><br>
+                    • <strong>Two consecutive unplaced (00)</strong> - 2 horses<br>
+                    • <strong>Not placed in last 3 races</strong> - 2 horses<br>
+
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">❌ Excluded Horses Details</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Horse</th>
+                            <th>Exclusion Reason</th>
+                            <th>FormMaster Rule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td><strong>BOBBY JOE LEG</strong></td>
+                            <td>Two consecutive unplaced (00)</td>
+                            <td><span style="color: var(--warning); font-weight: 600;">Rule 4</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>BAJAN BANDIT</strong></td>
+                            <td>Not placed in last 3 races</td>
+                            <td><span style="color: var(--warning); font-weight: 600;">Rule 3</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>KING DAVID (IRE)</strong></td>
+                            <td>Two consecutive unplaced (00)</td>
+                            <td><span style="color: var(--warning); font-weight: 600;">Rule 4</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>SWISS ACE</strong></td>
+                            <td>Not placed in last 3 races</td>
+                            <td><span style="color: var(--warning); font-weight: 600;">Rule 3</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        
+        <!-- TAB 3: SPEED ANALYSIS -->
+        <div class="tab-content">
+            <div class="card">
+                <div class="card-header">⚡ Speed Figure Analysis</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Horse</th>
+                            <th>Speed Figure</th>
+                            <th>Finish Speed %</th>
+                            <th>Trend</th>
+                            <th>Adjustment</th>
+                            <th>Final Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td><strong>EVOCATIVE SPARK (IRE)</strong></td>
+                            <td>83.8</td>
+                            <td>101.6%</td>
+                            <td>DECLINING ↘️</td>
+                            <td>+1.9</td>
+                            <td><strong>89.4</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>BLUFFERONTHEBUS (IRE)</strong></td>
+                            <td>82.9</td>
+                            <td>104.9%</td>
+                            <td>STABLE →</td>
+                            <td>+5.3</td>
+                            <td><strong>103.4</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>FINN IRONSIDE</strong></td>
+                            <td>81.3</td>
+                            <td>99.4%</td>
+                            <td>STABLE →</td>
+                            <td>+2.4</td>
+                            <td><strong>94.2</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>PATONTHEBACK (IRE)</strong></td>
+                            <td>80.6</td>
+                            <td>100.6%</td>
+                            <td>STABLE →</td>
+                            <td>+3.0</td>
+                            <td><strong>91.6</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JESMOND DAWN (IRE)</strong></td>
+                            <td>78.4</td>
+                            <td>99.4%</td>
+                            <td>STABLE →</td>
+                            <td>+1.6</td>
+                            <td><strong>90.3</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JKR COBBLER (IRE)</strong></td>
+                            <td>77.2</td>
+                            <td>97.0%</td>
+                            <td>STABLE →</td>
+                            <td>+1.6</td>
+                            <td><strong>87.3</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>JUDGMENT CALL</strong></td>
+                            <td>74.9</td>
+                            <td>99.9%</td>
+                            <td>STABLE →</td>
+                            <td>+0.1</td>
+                            <td><strong>72.2</strong></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>TRIGGERMAN (IRE)</strong></td>
+                            <td>72.5</td>
+                            <td>107.4%</td>
+                            <td>INSUFFICIENT DATA</td>
+                            <td>+2.0</td>
+                            <td><strong>78.3</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- TAB 4: RATINGS -->
+        <div class="tab-content">
+            <div class="card">
+                <div class="card-header">🎯 Complete Ratings Breakdown</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Horse</th>
+                            <th>Draw</th>
+                            <th>Final Rating</th>
+                            <th>Speed Fig</th>
+                            <th>Draw Adj</th>
+                            <th>Speed Adj</th>
+                            <th>OR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td><strong>#1</strong></td>
+                            <td><strong>BLUFFERONTHEBUS (IRE)</strong></td>
+                            <td>11</td>
+                            <td><strong>103.4</strong></td>
+                            <td>82.9</td>
+                            <td>+3.0</td>
+                            <td>+5.3</td>
+                            <td>63</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#2</strong></td>
+                            <td><strong>FINN IRONSIDE</strong></td>
+                            <td>3</td>
+                            <td><strong>94.2</strong></td>
+                            <td>81.3</td>
+                            <td>-1.0</td>
+                            <td>+2.4</td>
+                            <td>68</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#3</strong></td>
+                            <td><strong>PATONTHEBACK (IRE)</strong></td>
+                            <td>10</td>
+                            <td><strong>91.6</strong></td>
+                            <td>80.6</td>
+                            <td>+3.0</td>
+                            <td>+3.0</td>
+                            <td>63</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#4</strong></td>
+                            <td><strong>JESMOND DAWN (IRE)</strong></td>
+                            <td>1</td>
+                            <td><strong>90.3</strong></td>
+                            <td>78.4</td>
+                            <td>-2.4</td>
+                            <td>+1.6</td>
+                            <td>67</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#5</strong></td>
+                            <td><strong>EVOCATIVE SPARK (IRE)</strong></td>
+                            <td>6</td>
+                            <td><strong>89.4</strong></td>
+                            <td>83.8</td>
+                            <td>+1.6</td>
+                            <td>+1.9</td>
+                            <td>64</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#6</strong></td>
+                            <td><strong>JKR COBBLER (IRE)</strong></td>
+                            <td>4</td>
+                            <td><strong>87.3</strong></td>
+                            <td>77.2</td>
+                            <td>-1.0</td>
+                            <td>+1.6</td>
+                            <td>63</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#7</strong></td>
+                            <td><strong>TRIGGERMAN (IRE)</strong></td>
+                            <td>2</td>
+                            <td><strong>78.3</strong></td>
+                            <td>72.5</td>
+                            <td>-2.4</td>
+                            <td>+2.0</td>
+                            <td>69</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>#8</strong></td>
+                            <td><strong>JUDGMENT CALL</strong></td>
+                            <td>9</td>
+                            <td><strong>72.2</strong></td>
+                            <td>74.9</td>
+                            <td>+3.0</td>
+                            <td>+0.1</td>
+                            <td>69</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- TAB 5: PACE MAP -->
+        <div class="tab-content">
+            <div class="card">
+                <div class="card-header">🏁 Pace Analysis & Running Positions</div>
+
+                <div class="pace-map-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-secondary);">Expected Running Positions - ALL RUNNERS</h3>
+                    
+                    <div class="pace-scale">
+                        <div class="pace-label">Front</div>
+                        <div class="pace-label">Prominent</div>
+                        <div class="pace-label">Mid-Division</div>
+                        <div class="pace-label">Hold Up</div>
+                        <div class="pace-label">Closer</div>
+                    </div>
+                    
+                    <div class="pace-horses">
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-1"></div>
+                            <div class="pace-horse-name">JUDGMENT CALL</div>
+                            <div class="pace-value">Front Runner (1.4)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-2"></div>
+                            <div class="pace-horse-name">FINN IRONSIDE</div>
+                            <div class="pace-value">Prominent (1.7)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-2"></div>
+                            <div class="pace-horse-name">BAJAN BANDIT (EXCLUDED)</div>
+                            <div class="pace-value">Prominent (1.7)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-3"></div>
+                            <div class="pace-horse-name">TRIGGERMAN (IRE)</div>
+                            <div class="pace-value">Mid-Division (2.7)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-3"></div>
+                            <div class="pace-horse-name">BLUFFERONTHEBUS (IRE)</div>
+                            <div class="pace-value">Mid-Division (2.8)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-3"></div>
+                            <div class="pace-horse-name">SWISS ACE (EXCLUDED)</div>
+                            <div class="pace-value">Mid-Division (3.0)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-3"></div>
+                            <div class="pace-horse-name">BOBBY JOE LEG (EXCLUDED)</div>
+                            <div class="pace-value">Mid-Division (3.2)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-3"></div>
+                            <div class="pace-horse-name">JESMOND DAWN (IRE)</div>
+                            <div class="pace-value">Mid-Division (3.4)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-4"></div>
+                            <div class="pace-horse-name">PATONTHEBACK (IRE)</div>
+                            <div class="pace-value">Hold Up (3.6)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-4"></div>
+                            <div class="pace-horse-name">EVOCATIVE SPARK (IRE)</div>
+                            <div class="pace-value">Hold Up (3.7)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-4"></div>
+                            <div class="pace-horse-name">JKR COBBLER (IRE)</div>
+                            <div class="pace-value">Hold Up (3.9)</div>
+                        </div>
+
+                        <div class="pace-position">
+                            <div class="pace-dot pace-4"></div>
+                            <div class="pace-horse-name">KING DAVID (IRE) (EXCLUDED)</div>
+                            <div class="pace-value">Hold Up (3.9)</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>
